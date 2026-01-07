@@ -116,7 +116,7 @@ def poisson2_optimized(lam: float, p: float = 0.01, size=None):
     if not (0 < p < 1):
         raise ValueError("Parametrul p trebuie sa fie in (0,1).")
     n = round(lam / p)
-    return np.random.binomial(n=n, p=p, size=size)
+    return np.random.default_rng().binomial(n=n, p=p, size=size)
 
 
 def calculate_statistics(data):
